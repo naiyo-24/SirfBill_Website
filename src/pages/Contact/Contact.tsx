@@ -38,9 +38,12 @@ const Contact = () => {
       const data = await response.json().catch(() => null);
 
       if (!response.ok) {
-        const detail =
-          (data && (data.detail || data.message)) ||
-          'Failed to send message. Please try again.';
+        const rawDetail = data && (data.detail || data.message);
+        const detail = Array.isArray(rawDetail)
+          ? rawDetail.map((d: any) => d?.msg || JSON.stringify(d)).join(', ')
+          : typeof rawDetail === 'object' && rawDetail !== null
+          ? rawDetail.msg || rawDetail.message || JSON.stringify(rawDetail)
+          : rawDetail || 'Failed to send message. Please try again.';
         throw new Error(detail);
       }
 
