@@ -1,4 +1,69 @@
+import { useState, type FormEvent } from 'react';
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+
 const Contact = () => {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (submitting) return;
+
+    setSubmitting(true);
+    setSuccessMessage(null);
+    setErrorMessage(null);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/contact/message`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          subject: subject || 'Other',
+          message: message.trim(),
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        const detail =
+          (data && (data.detail || data.message)) ||
+          'Failed to send message. Please try again.';
+        throw new Error(detail);
+      }
+
+      setSuccessMessage(
+        (data && data.message) ||
+          'Thank you! Your message has been sent and our team will get back to you within 24 hours.'
+      );
+      setName('');
+      setEmail('');
+      setPhone('');
+      setSubject('');
+      setMessage('');
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : 'Unable to reach the server. Please try again later.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div style={{ backgroundColor: 'var(--background)', minHeight: '100vh', padding: '5rem 0' }}>
       <div className="container" style={{ maxWidth: '1200px', display: 'flex', flexWrap: 'wrap', gap: '4rem', alignItems: 'flex-start' }}>
@@ -74,11 +139,18 @@ const Contact = () => {
           <div className="card" style={{ padding: '3rem' }}>
             <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', marginBottom: '2rem' }}>Send us a message</h3>
             
-            <form onSubmit={(e) => e.preventDefault()} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               
               <div>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 600, color: '#334155' }}>Your Name</label>
-                <input type="text" placeholder="Enter Your Full Name" style={{ 
+                <input
+                  type="text"
+                  required
+                  disabled={submitting}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Enter Your Full Name"
+                  style={{ 
                   width: '100%', 
                   padding: '0.85rem 1rem', 
                   borderRadius: '8px', 
@@ -95,7 +167,14 @@ const Contact = () => {
 
               <div>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 600, color: '#334155' }}>Email Address</label>
-                <input type="email" placeholder="Enter your email address" style={{ 
+                <input
+                  type="email"
+                  required
+                  disabled={submitting}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  style={{ 
                   width: '100%', 
                   padding: '0.85rem 1rem', 
                   borderRadius: '8px', 
@@ -112,7 +191,14 @@ const Contact = () => {
 
               <div>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 600, color: '#334155' }}>Phone Number</label>
-                <input type="tel" placeholder="Enter your phone number" style={{ 
+                <input
+                  type="tel"
+                  required
+                  disabled={submitting}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Enter your phone number"
+                  style={{ 
                   width: '100%', 
                   padding: '0.85rem 1rem', 
                   borderRadius: '8px', 
@@ -130,7 +216,12 @@ const Contact = () => {
               <div>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 600, color: '#334155' }}>Subject</label>
                 <div style={{ position: 'relative' }}>
-                  <select style={{ 
+                  <select
+                    required
+                    disabled={submitting}
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    style={{ 
                     width: '100%', 
                     padding: '0.85rem 1rem', 
                     borderRadius: '8px', 
@@ -146,11 +237,11 @@ const Contact = () => {
                   onFocus={(e) => e.target.style.borderColor = 'var(--primary)'}
                   onBlur={(e) => e.target.style.borderColor = '#cbd5e1'}
                   >
-                    <option>Select a Subject</option>
-                    <option>Sales Inquiry</option>
-                    <option>Technical Support</option>
-                    <option>Partnership</option>
-                    <option>Other</option>
+                    <option value="">Select a Subject</option>
+                    <option value="Sales Inquiry">Sales Inquiry</option>
+                    <option value="Technical Support">Technical Support</option>
+                    <option value="Partnership">Partnership</option>
+                    <option value="Other">Other</option>
                   </select>
                   <div style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#64748b' }}>
                     ▼
@@ -160,7 +251,14 @@ const Contact = () => {
 
               <div>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 600, color: '#334155' }}>Message</label>
-                <textarea rows={4} placeholder="Tell us about your project..." style={{ 
+                <textarea
+                  rows={4}
+                  required
+                  disabled={submitting}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell us about your project..."
+                  style={{ 
                   width: '100%', 
                   padding: '1rem', 
                   borderRadius: '8px', 
@@ -176,20 +274,37 @@ const Contact = () => {
                 ></textarea>
               </div>
 
-              <button type="submit" className="btn btn-primary" style={{ 
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn btn-primary"
+                style={{ 
                 padding: '1rem', 
                 width: '100%', 
                 fontSize: '1.1rem', 
                 marginTop: '1rem',
                 display: 'flex',
-                gap: '0.5rem'
+                gap: '0.5rem',
+                opacity: submitting ? 0.7 : 1
               }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="22" y1="2" x2="11" y2="13"></line>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                 </svg>
-                Send Message
+                {submitting ? 'Sending...' : 'Send Message'}
               </button>
+
+              {successMessage && (
+                <p style={{ color: 'var(--primary-dark)', backgroundColor: 'var(--primary-light)', padding: '0.85rem 1rem', borderRadius: '8px', margin: 0, fontSize: '0.95rem' }}>
+                  {successMessage}
+                </p>
+              )}
+
+              {errorMessage && (
+                <p style={{ color: '#991b1b', backgroundColor: '#fee2e2', padding: '0.85rem 1rem', borderRadius: '8px', margin: 0, fontSize: '0.95rem' }}>
+                  {errorMessage}
+                </p>
+              )}
             </form>
           </div>
         </div>

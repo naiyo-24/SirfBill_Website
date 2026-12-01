@@ -45,7 +45,7 @@ const Home = () => {
         ]}
         linkTo="/restaurant"
         linkText="Explore Restaurant Module →"
-        imageSrc="/images/restaurant_pos.jpg"
+        imageSrc="/images/restaurant_pos_billing.jpg"
         themeColor="#d97706"
         themeBgColor="#fef3c7"
         imagePosition="left"

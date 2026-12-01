@@ -1,5 +1,17 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+
+const heroSlides = [
+  {
+    src: '/images/restaurant_pos.jpg',
+    alt: 'SirfBill Restaurant Module Selection Interface',
+  },
+  {
+    src: '/images/restaurant_pos_billing.jpg',
+    alt: 'SirfBill Restaurant POS Billing Interface',
+  },
+];
 
 const restaurantFeatures = [
   {
@@ -56,6 +68,15 @@ const foodOutlets = [
 ];
 
 const Restaurant = () => {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div style={{ backgroundColor: 'var(--background)' }}>
       {/* Hero Section */}
@@ -130,18 +151,66 @@ const Restaurant = () => {
               transition={{ duration: 0.6 }}
               style={{ width: '100%', position: 'relative' }}
             >
-              <img 
-                src="/images/restaurant_pos.jpg" 
-                alt="Restaurant POS & Billing Software Interface" 
-                style={{ 
-                  width: '100%', 
-                  height: 'auto', 
-                  borderRadius: '18px', 
+              <div
+                style={{
+                  position: 'relative',
+                  overflow: 'hidden',
+                  borderRadius: '18px',
                   boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-                  display: 'block',
-                  border: '1px solid rgba(0,0,0,0.08)'
-                }} 
-              />
+                  border: '1px solid rgba(0,0,0,0.08)',
+                  backgroundColor: '#ffffff',
+                }}
+              >
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={heroSlides[activeSlide].src}
+                    src={heroSlides[activeSlide].src}
+                    alt={heroSlides[activeSlide].alt}
+                    initial={{ opacity: 0, x: 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -24 }}
+                    transition={{ duration: 0.45, ease: 'easeInOut' }}
+                    style={{
+                      width: '100%',
+                      height: 'auto',
+                      display: 'block',
+                    }}
+                  />
+                </AnimatePresence>
+
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '12px',
+                    right: '14px',
+                    display: 'flex',
+                    gap: '6px',
+                    zIndex: 2,
+                    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+                    padding: '5px 8px',
+                    borderRadius: '999px',
+                  }}
+                >
+                  {heroSlides.map((slide, idx) => (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      aria-label={`Show slide ${idx + 1}`}
+                      onClick={() => setActiveSlide(idx)}
+                      style={{
+                        width: idx === activeSlide ? '18px' : '8px',
+                        height: '8px',
+                        borderRadius: '999px',
+                        border: 'none',
+                        padding: 0,
+                        cursor: 'pointer',
+                        backgroundColor: idx === activeSlide ? '#ffffff' : 'rgba(255,255,255,0.55)',
+                        transition: 'all 0.25s ease',
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
               <div style={{ 
                 position: 'absolute', 
                 bottom: '-15px', 

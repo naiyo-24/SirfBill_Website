@@ -42,7 +42,8 @@ const ModulePreviewSection = ({
     <section style={{ padding: '6rem 0', backgroundColor: sectionBgColor, borderBottom: '1px solid var(--border)', overflow: 'hidden' }}>
       <div className="container">
         {/* White Card Wrapper */}
-        <motion.div 
+        <motion.div
+          className="module-preview-card"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}

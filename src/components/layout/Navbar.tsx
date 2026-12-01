@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 
 const solutions = [
   {
@@ -51,7 +51,33 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('sirfbill-theme') === 'dark');
+  const [scrolled, setScrolled] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleOutsideClick = (event: MouseEvent | TouchEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+    };
+  }, [mobileMenuOpen]);
 
   const isSolutionsActive = ['/pharmacy', '/restaurant', '/custom-billing', '/crm', '/lab'].some(
     (p) => location.pathname === p || location.pathname.startsWith(p)
@@ -92,16 +118,58 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="site-nav" style={{ padding: '0.85rem 0', backgroundColor: '#FFFFFF', boxShadow: '0 2px 10px rgba(0,0,0,0.05)', position: 'sticky', top: 0, zIndex: 100 }}>
+    <nav
+      ref={navRef}
+      className="site-nav"
+      style={{
+        padding: scrolled ? '0.6rem 0' : '0.85rem 0',
+        backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.88)' : '#FFFFFF',
+        backdropFilter: scrolled ? 'blur(12px)' : 'none',
+        boxShadow: scrolled ? '0 10px 30px rgba(15, 23, 42, 0.08)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
+        borderBottom: '1px solid rgba(226, 232, 240, 0.85)',
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 100,
+        transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+      }}
+    >
+      <motion.div
+        style={{
+          scaleX,
+          transformOrigin: '0% 50%',
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: '3px',
+          background: 'linear-gradient(90deg, var(--primary), #16a34a)',
+          zIndex: 101,
+        }}
+      />
       <div className="container site-nav-content" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         
         {/* Brand Logo (Links to Home) */}
         <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-          <img src="/images/LOGO.png" alt="SirfBill Logo" style={{ height: '46px', width: 'auto' }} />
+          <img src={darkMode ? '/images/LOGO_DARK.png' : '/images/LOGO.png'} alt="SirfBill Logo" style={{ height: '58px', width: 'auto' }} />
         </Link>
 
         {/* Central Nav Links */}
-        <div className="desktop-nav-links" style={{ display: 'flex', gap: '1.75rem', alignItems: 'center', fontWeight: 600, fontSize: '0.95rem' }}>
+        <div
+          className="desktop-nav-links"
+          style={{
+            display: 'flex',
+            gap: '1.5rem',
+            alignItems: 'center',
+            fontWeight: 600,
+            fontSize: '0.92rem',
+            backgroundColor: '#f8fafc',
+            border: '1px solid #e2e8f0',
+            borderRadius: '999px',
+            padding: '0.45rem 1.35rem',
+          }}
+        >
           
           {/* Solutions Dropdown Menu */}
           <div 
@@ -160,40 +228,47 @@ const Navbar = () => {
                   style={{
                     position: 'absolute',
                     top: 'calc(100% + 14px)',
-                    left: '-80px',
+                    left: '-90px',
                     maxWidth: 'calc(100vw - 2rem)',
-                    width: '600px',
+                    width: '660px',
                     backgroundColor: '#ffffff',
-                    borderRadius: '16px',
-                    boxShadow: '0 20px 45px -10px rgba(0, 0, 0, 0.15), 0 0 1px 1px rgba(0, 0, 0, 0.06)',
-                    border: '1px solid #f1f5f9',
-                    padding: '1.25rem',
+                    borderRadius: '20px',
+                    boxShadow: '0 25px 55px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06)',
+                    padding: '1.35rem',
                     zIndex: 200,
                     overflow: 'hidden'
                   }}
                 >
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.1em', color: '#64748b', textTransform: 'uppercase', marginBottom: '0.85rem', paddingLeft: '0.25rem' }}>
+                    Industry Solutions
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem', marginBottom: '1.15rem' }}>
                     {solutions.map((item, idx) => (
                       <Link
                         key={idx}
                         to={item.path}
                         style={{
                           textDecoration: 'none',
-                          padding: '0.85rem',
-                          borderRadius: '12px',
+                          padding: '0.95rem',
+                          borderRadius: '14px',
                           display: 'flex',
                           alignItems: 'flex-start',
                           gap: '0.85rem',
-                          transition: 'background-color 0.15s ease, transform 0.15s ease',
-                          border: '1px solid transparent'
+                          transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                          border: '1px solid #f1f5f9',
+                          backgroundColor: '#ffffff'
                         }}
                         onMouseEnter={(e) => {
                           e.currentTarget.style.backgroundColor = '#f8fafc';
-                          e.currentTarget.style.borderColor = '#e2e8f0';
+                          e.currentTarget.style.borderColor = '#cbd5e1';
+                          e.currentTarget.style.transform = 'translateY(-2px)';
+                          e.currentTarget.style.boxShadow = '0 8px 20px -6px rgba(15, 23, 42, 0.08)';
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = 'transparent';
-                          e.currentTarget.style.borderColor = 'transparent';
+                          e.currentTarget.style.backgroundColor = '#ffffff';
+                          e.currentTarget.style.borderColor = '#f1f5f9';
+                          e.currentTarget.style.transform = 'translateY(0)';
+                          e.currentTarget.style.boxShadow = 'none';
                         }}
                       >
                         <div style={{
@@ -275,13 +350,19 @@ const Navbar = () => {
             <span aria-hidden="true">{darkMode ? '☀️' : '🌙'}</span>
             <span className="theme-toggle-label">{darkMode ? 'Light' : 'Dark'}</span>
           </button>
-          <button className="btn" style={{ backgroundColor: 'white', color: 'var(--text-primary)', border: '1px solid var(--border)', padding: '0.5rem 1.25rem', height: '40px', fontWeight: 600, fontSize: '0.9rem' }}>
-            Login
-          </button>
-          <Link to="/demo" className="btn btn-outline get-app-link">
-            Get App
-          </Link>
-          <Link to="/demo" className="btn btn-primary" style={{ padding: '0.5rem 1.35rem', borderRadius: '6px', height: '40px', whiteSpace: 'nowrap', fontSize: '0.9rem' }}>
+          <Link
+            to="/demo"
+            className="btn btn-primary"
+            style={{
+              padding: '0.55rem 1.45rem',
+              borderRadius: '999px',
+              height: '40px',
+              whiteSpace: 'nowrap',
+              fontSize: '0.9rem',
+              background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
+              boxShadow: '0 6px 18px rgba(34, 197, 94, 0.3)',
+            }}
+          >
             Request a Demo →
           </Link>
         </div>
@@ -372,7 +453,6 @@ const Navbar = () => {
             {darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           </button>
           <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem', width: '100%' }}>
-            <Link to="/demo" className="btn btn-outline" style={{ flex: 1, textAlign: 'center' }} onClick={() => setMobileMenuOpen(false)}>Get App</Link>
             <Link to="/demo" className="btn btn-primary" style={{ flex: 1, textAlign: 'center' }} onClick={() => setMobileMenuOpen(false)}>Request a Demo →</Link>
           </div>
         </div>

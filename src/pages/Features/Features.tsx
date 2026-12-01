@@ -112,7 +112,7 @@ const Features = () => {
       <section style={{ padding: '6rem 0', backgroundColor: 'var(--primary-dark)', color: 'white', textAlign: 'center' }}>
         <div className="container">
           <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', color: 'white' }}>Ready to transform your billing?</h2>
-          <p style={{ fontSize: '1.1rem', opacity: 0.9, marginBottom: '2.5rem', maxWidth: '650px', margin: '0 auto 2.5rem' }}>
+          <p style={{ fontSize: '1.1rem', color: 'rgba(255, 255, 255, 0.92)', maxWidth: '650px', margin: '0 auto 2.5rem' }}>
             Join thousands of satisfied pharmacies, restaurants, and growing enterprises who trust SirfBill to power their daily billing operations.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}>

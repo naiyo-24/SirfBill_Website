@@ -26,8 +26,8 @@ const AboutPreviewSection = () => {
         </div>
 
         <div style={{ flex: '1 1 400px', position: 'relative' }}>
-          <div style={{ width: '100%', aspectRatio: '4/3', backgroundColor: '#e2e8f0', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 20px 40px -10px rgba(0,0,0,0.1)' }}>
-            <img src="https://images.unsplash.com/photo-1556742049-0a67c5574f73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Point of Sale Team" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <div style={{ width: '100%', backgroundColor: '#ffffff', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 20px 40px -10px rgba(0,0,0,0.1)' }}>
+            <img src="/images/home.png" alt="Point of Sale Team" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'contain' }} />
           </div>
           <div style={{ position: 'absolute', bottom: '-20px', left: '-20px', backgroundColor: 'white', padding: '1.5rem', borderRadius: '12px', boxShadow: '0 10px 25px rgba(0,0,0,0.1)', display: 'flex', gap: '1rem', alignItems: 'center' }}>
             <div style={{ fontSize: '2.5rem' }}>⚡</div>
