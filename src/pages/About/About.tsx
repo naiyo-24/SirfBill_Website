@@ -82,6 +82,74 @@ const About = () => {
         </div>
       </section>
 
+      {/* Finance Partner */}
+      <section style={{ padding: '5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid var(--border)' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: 'var(--primary-light)', color: 'var(--primary-dark)', padding: '0.4rem 1rem', borderRadius: '50px', fontWeight: 600, fontSize: '0.85rem', marginBottom: '1rem' }}>
+              <span style={{ backgroundColor: 'var(--primary)', color: 'white', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px' }}>✓</span>
+              Finance Partner
+            </div>
+            <h2 style={{ fontSize: '2.5rem', color: '#0f172a', marginBottom: '0.75rem' }}>Our Finance Partner</h2>
+          </div>
+
+          <div
+            style={{
+              maxWidth: '860px',
+              margin: '0 auto',
+              backgroundColor: 'white',
+              padding: '2.5rem',
+              borderRadius: '16px',
+              border: '1px solid var(--border)',
+              boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '2rem'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flex: '1 1 320px', minWidth: 0 }}>
+              <div
+                style={{
+                  backgroundColor: 'var(--primary-light)',
+                  color: 'var(--primary)',
+                  width: '64px',
+                  height: '64px',
+                  borderRadius: '16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '2rem',
+                  flexShrink: 0
+                }}
+              >
+                💼
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--primary-dark)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
+                  Official Finance Partner
+                </div>
+                <h3 style={{ fontSize: '1.75rem', color: '#0f172a', marginBottom: '0.5rem' }}>Incorvia Finance</h3>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.6, margin: 0 }}>
+                  Incorvia Finance is the Finance Partner of SirfBill.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="https://incorviafinance.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+              style={{ padding: '0.85rem 1.75rem', fontSize: '1rem', borderRadius: '50px', whiteSpace: 'nowrap' }}
+            >
+              Visit Incorvia Finance ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Stats Section */}
       <section style={{ padding: '5rem 0', backgroundColor: '#0f172a', color: 'white' }}>
         <div className="container">
