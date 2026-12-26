@@ -1,9 +1,10 @@
 services:
   web:
-    build: .
+    build:
+      context: .
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
     container_name: sirfbill_website
     ports:
-      - "3008:3008"
-    env_file:
-      - .env
+      - "3008:8080"
     restart: unless-stopped
