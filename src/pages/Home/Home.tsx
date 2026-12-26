@@ -45,6 +45,9 @@ const Home = () => {
         ]}
         linkTo="/restaurant"
         linkText="Explore Restaurant Module →"
+        secondaryLinkHref="/Brochure/RESTAURANT%20BROCHURE.pdf"
+        secondaryLinkText="📄 Download Brochure ↓"
+        secondaryLinkDownload="SirfBill-Restaurant-Brochure.pdf"
         imageSrc="/images/restaurant_pos_billing.jpg"
         themeColor="#d97706"
         themeBgColor="#fef3c7"

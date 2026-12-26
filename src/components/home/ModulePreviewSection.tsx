@@ -16,6 +16,9 @@ interface ModulePreviewSectionProps {
   features: ModuleFeature[];
   linkTo: string;
   linkText: string;
+  secondaryLinkHref?: string;
+  secondaryLinkText?: string;
+  secondaryLinkDownload?: string;
   imageSrc: string;
   themeColor: string;
   themeBgColor: string;
@@ -32,6 +35,9 @@ const ModulePreviewSection = ({
   features,
   linkTo,
   linkText,
+  secondaryLinkHref,
+  secondaryLinkText,
+  secondaryLinkDownload,
   imageSrc,
   themeColor,
   themeBgColor,
@@ -118,10 +124,32 @@ const ModulePreviewSection = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.8 }}
+              style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center' }}
             >
               <Link to={linkTo} className="btn" style={{ padding: '0.75rem 2rem', fontSize: '1rem', borderRadius: '50px', backgroundColor: themeColor, color: 'white', border: 'none', fontWeight: 600, display: 'inline-block' }}>
                 {linkText}
               </Link>
+              {secondaryLinkHref && secondaryLinkText && (
+                <a
+                  href={secondaryLinkHref}
+                  download={secondaryLinkDownload}
+                  className="btn"
+                  style={{
+                    padding: '0.75rem 1.75rem',
+                    fontSize: '1rem',
+                    borderRadius: '50px',
+                    backgroundColor: 'transparent',
+                    color: themeColor,
+                    border: `1.5px solid ${themeColor}`,
+                    fontWeight: 600,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                  }}
+                >
+                  {secondaryLinkText}
+                </a>
+              )}
             </motion.div>
           </div>
 
