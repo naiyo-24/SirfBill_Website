@@ -64,6 +64,14 @@
     height: 46px !important;
   }
 
+  .navbar-brand-group img {
+    height: 38px !important;
+  }
+
+  .brand-project-tag {
+    font-size: 0.62rem !important;
+  }
+
   .desktop-nav-links,
   .nav-actions {
     display: none !important;
@@ -300,5 +308,97 @@
   .hero-cta .btn {
     padding: 0.85rem 1rem !important;
     font-size: 1rem !important;
+  }
+}
+
+/* About Page Responsive */
+@media (max-width: 900px) {
+  .about-section {
+    padding: 3.5rem 0 !important;
+  }
+
+  .about-hero-grid {
+    flex-direction: column;
+    gap: 2.25rem !important;
+  }
+
+  .about-hero-text,
+  .about-hero-media {
+    flex: 1 1 100% !important;
+    width: 100%;
+  }
+
+  .about-hero-badge {
+    position: static !important;
+    margin-top: 1rem;
+    padding: 1rem 1.25rem !important;
+    justify-content: flex-start;
+  }
+
+  .about-section-header {
+    margin-bottom: 2.25rem !important;
+  }
+
+  .about-mission-grid {
+    gap: 1.5rem !important;
+  }
+
+  .about-card {
+    padding: 1.75rem !important;
+  }
+
+  .about-values-grid {
+    gap: 1.25rem !important;
+  }
+
+  .about-value-card {
+    padding: 1.5rem !important;
+  }
+
+  .about-partner-card {
+    padding: 1.5rem !important;
+  }
+
+  .about-partner-header {
+    flex-direction: column;
+    gap: 1.25rem !important;
+    margin-bottom: 1.75rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  .about-partner-info {
+    flex: 1 1 auto !important;
+    flex-direction: column;
+    gap: 1rem !important;
+    width: 100%;
+  }
+
+  .about-partner-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .about-partner-services {
+    gap: 1rem !important;
+  }
+
+  .about-partner-service-card {
+    padding: 1.25rem !important;
+  }
+
+  .about-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.75rem 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-section {
+    padding: 2.75rem 0 !important;
+  }
+
+  .about-cta-btn {
+    width: 100%;
+    padding: 0.9rem 1.5rem !important;
   }
 }

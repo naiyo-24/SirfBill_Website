@@ -13,9 +13,18 @@ const Footer = () => {
                 <img src="/images/LOGO_DM.png" alt="SirfBill Logo" style={{ height: '60px' }} />
               </div>
             </div>
-            <p style={{ color: '#94a3b8', lineHeight: 1.6, maxWidth: '300px' }}>
+            <p style={{ color: '#94a3b8', lineHeight: 1.6, maxWidth: '300px', marginBottom: '1.25rem' }}>
               The high-speed billing and operations software for pharmacies, restaurants, and custom enterprises. Engineered for speed and scale.
             </p>
+            <a
+              href="https://incorviafinance.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-incorvia-badge"
+            >
+              <span className="footer-incorvia-dot" />
+              <span>A Project for <strong>Incorvia Finance</strong> ↗</span>
+            </a>
           </div>
 
           {/* Product Links */}
@@ -58,7 +67,16 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div style={{ borderTop: '1px solid #1e293b', paddingTop: '2rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
           <p style={{ color: '#64748b', fontSize: '0.9rem', margin: 0 }}>
-            &copy; {new Date().getFullYear()} SirfBill. Modern Billing Software for Growing Enterprises. All rights reserved.
+            &copy; {new Date().getFullYear()} SirfBill &middot; A Project for{' '}
+            <a
+              href="https://incorviafinance.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: '#94a3b8', textDecoration: 'none', fontWeight: 600 }}
+            >
+              Incorvia Finance
+            </a>
+            . All rights reserved.
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
             <a

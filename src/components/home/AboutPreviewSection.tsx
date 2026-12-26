@@ -16,8 +16,20 @@ const AboutPreviewSection = () => {
           <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
             SirfBill started with a simple belief: businesses should spend their time delighting customers and patients, not battling with outdated software and slow billing lines.
           </p>
-          <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '2.5rem', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
             Today, we are the unified billing software powering retail pharmacies, restaurants, cafes, and custom enterprise businesses — engineered for sub-second checkouts and total flexibility.
+          </p>
+          <p style={{ fontSize: '0.98rem', color: 'var(--text-secondary)', marginBottom: '2.25rem', lineHeight: 1.6 }}>
+            A project for{' '}
+            <a
+              href="https://incorviafinance.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--primary-dark)', fontWeight: 700, textDecoration: 'none' }}
+            >
+              Incorvia Finance ↗
+            </a>
+            .
           </p>
 
           <Link to="/about" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1rem', borderRadius: '50px' }}>

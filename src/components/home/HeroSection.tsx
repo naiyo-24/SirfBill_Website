@@ -8,14 +8,24 @@ const HeroSection = () => {
         
         {/* Left Content */}
         <div style={{ flex: '1 1 500px' }}>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: 'var(--primary-light)', color: 'var(--primary-dark)', padding: '0.4rem 1rem', borderRadius: '50px', fontWeight: 600, fontSize: '0.85rem', marginBottom: '1.5rem' }}
+            style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem', marginBottom: '1.5rem' }}
           >
-            <span style={{ backgroundColor: 'var(--primary)', color: 'white', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px' }}>✓</span>
-            Pharmacy • Restaurant • Custom Business Billing Software
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: 'var(--primary-light)', color: 'var(--primary-dark)', padding: '0.4rem 1rem', borderRadius: '50px', fontWeight: 600, fontSize: '0.85rem' }}>
+              <span style={{ backgroundColor: 'var(--primary)', color: 'white', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px' }}>✓</span>
+              Pharmacy • Restaurant • Custom Business Billing Software
+            </div>
+            <a
+              href="https://incorviafinance.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-incorvia-pill"
+            >
+              A Project for <strong>Incorvia Finance</strong> ↗
+            </a>
           </motion.div>
           
           <motion.h1 

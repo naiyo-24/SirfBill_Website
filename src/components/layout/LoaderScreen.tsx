@@ -68,6 +68,20 @@ const LoaderScreen = () => {
             autoplay
             style={{ width: '180px', height: '180px', marginTop: '-165px', position: 'relative', zIndex: 2 }}
           />
+          <p
+            style={{
+              marginTop: '0.75rem',
+              fontSize: '0.88rem',
+              color: '#64748b',
+              fontWeight: 500,
+              letterSpacing: '0.02em',
+              textAlign: 'center',
+              position: 'relative',
+              zIndex: 2,
+            }}
+          >
+            A Project for <strong style={{ color: '#166534', fontWeight: 700 }}>Incorvia Finance</strong>
+          </p>
         </motion.div>
       )}
     </AnimatePresence>

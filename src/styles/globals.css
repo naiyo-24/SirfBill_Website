@@ -268,3 +268,96 @@ footer ul li a:hover {
   color: var(--primary, #22C55E) !important;
   transform: translateX(4px);
 }
+
+.brand-project-tag {
+  font-size: 0.68rem;
+  line-height: 1.1;
+  color: var(--text-secondary);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding-left: 2px;
+  transition: color 0.2s ease;
+}
+
+.brand-project-tag strong {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.brand-project-tag:hover {
+  color: var(--text-primary);
+}
+
+.brand-project-tag:hover strong {
+  color: var(--primary);
+}
+
+html[data-theme='dark'] .brand-project-tag strong {
+  color: var(--primary);
+}
+
+.hero-incorvia-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-incorvia-pill strong {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.hero-incorvia-pill:hover {
+  border-color: var(--primary);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+html[data-theme='dark'] .hero-incorvia-pill strong {
+  color: var(--primary);
+}
+
+.footer-incorvia-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-incorvia-badge strong {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.footer-incorvia-badge:hover {
+  border-color: var(--primary);
+  background-color: rgba(34, 197, 94, 0.12);
+  transform: translateY(-1px);
+}
+
+.footer-incorvia-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  flex-shrink: 0;
+}

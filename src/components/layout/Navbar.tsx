@@ -151,9 +151,19 @@ const Navbar = () => {
       <div className="container site-nav-content" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         
         {/* Brand Logo (Links to Home) */}
-        <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-          <img src={darkMode ? '/images/LOGO_DARK.png' : '/images/LOGO.png'} alt="SirfBill Logo" style={{ height: '58px', width: 'auto' }} />
-        </Link>
+        <div className="navbar-brand-group" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', flexShrink: 0, gap: '2px' }}>
+          <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', lineHeight: 1 }}>
+            <img src={darkMode ? '/images/LOGO_DARK.png' : '/images/LOGO.png'} alt="SirfBill Logo" style={{ height: '44px', width: 'auto' }} />
+          </Link>
+          <a
+            href="https://incorviafinance.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="brand-project-tag"
+          >
+            A Project for <strong>Incorvia Finance</strong>
+          </a>
+        </div>
 
         {/* Central Nav Links */}
         <div
