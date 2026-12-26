@@ -67,8 +67,23 @@ const foodOutlets = [
   { icon: '🍦', name: 'Dessert & Ice Cream', desc: 'Weighing scale integration, scoop inventory, and quick bills.' }
 ];
 
+const BROCHURE_URL = '/Brochure/RESTAURANT%20BROCHURE.pdf';
+const BROCHURE_FILENAME = 'SirfBill-Restaurant-Brochure.pdf';
+
+const brochureHighlights = [
+  { icon: '🖥️', label: 'Smart POS & Billing' },
+  { icon: '🍽️', label: 'Table & Floor Management' },
+  { icon: '👨‍🍳', label: 'Live Kitchen Display (KDS)' },
+  { icon: '📱', label: 'Waiter Panel Mobile App' },
+  { icon: '🧾', label: 'KOT & GST Thermal Printing' },
+  { icon: '📊', label: 'Reports & Analytics' },
+  { icon: '💳', label: 'Plans & Pricing' },
+  { icon: '🔄', label: 'Complete Order Workflow' },
+];
+
 const Restaurant = () => {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [showBrochurePreview, setShowBrochurePreview] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -121,6 +136,14 @@ const Restaurant = () => {
               <Link to="/demo" className="btn" style={{ padding: '1rem 2rem', fontSize: '1.05rem', borderRadius: '50px', backgroundColor: '#d97706', color: 'white', fontWeight: 700, boxShadow: '0 4px 14px rgba(217, 119, 6, 0.35)' }}>
                 Book Restaurant Demo →
               </Link>
+              <a
+                href={BROCHURE_URL}
+                download={BROCHURE_FILENAME}
+                className="btn"
+                style={{ padding: '1rem 2rem', fontSize: '1.05rem', borderRadius: '50px', border: '1px solid #d97706', backgroundColor: 'white', color: '#b45309', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
+              >
+                <span aria-hidden="true">📄</span> Download Brochure
+              </a>
               <Link to="/pricing" className="btn" style={{ padding: '1rem 2rem', fontSize: '1.05rem', borderRadius: '50px', border: '1px solid var(--border)', backgroundColor: 'white', color: '#1e293b', fontWeight: 600 }}>
                 View Pricing
               </Link>
@@ -300,6 +323,187 @@ const Restaurant = () => {
         </div>
       </section>
       
+      {/* Restaurant Brochure Section */}
+      <section id="brochure" className="restaurant-brochure-section" style={{ padding: '5rem 0', backgroundColor: '#fffbeb', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
+        <div className="container">
+          <div
+            className="restaurant-brochure-card"
+            style={{
+              maxWidth: '1060px',
+              margin: '0 auto',
+              backgroundColor: 'white',
+              borderRadius: '20px',
+              border: '1px solid var(--border)',
+              boxShadow: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+              padding: '2.75rem',
+            }}
+          >
+            <div
+              className="restaurant-brochure-header"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '2rem',
+              }}
+            >
+              <div style={{ flex: '1 1 380px', minWidth: 0 }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#fef3c7', color: '#92400e', padding: '0.35rem 0.9rem', borderRadius: '50px', fontWeight: 700, fontSize: '0.8rem', marginBottom: '1rem' }}>
+                  <span>📄</span>
+                  RESTAURANT MODULE BROCHURE &middot; 10 PAGES &middot; PDF
+                </div>
+                <h2 style={{ fontSize: 'clamp(1.65rem, 3.5vw, 2.25rem)', color: '#0f172a', marginBottom: '0.75rem', lineHeight: 1.2 }}>
+                  Download the Complete Restaurant Brochure
+                </h2>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.65, marginBottom: '1.25rem' }}>
+                  Explore every feature of the SirfBill Restaurant Module — from Smart POS, Table &amp; Floor Management, and Live KDS to the Waiter Mobile App, GST &amp; KOT thermal printing, reports, and plans — all in one shareable PDF (25 MB).
+                </p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', marginBottom: '1.5rem' }}>
+                  {brochureHighlights.map((item) => (
+                    <span
+                      key={item.label}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        fontSize: '0.82rem',
+                        fontWeight: 600,
+                        color: '#334155',
+                        backgroundColor: '#f8fafc',
+                        border: '1px solid var(--border)',
+                        borderRadius: '999px',
+                        padding: '0.35rem 0.8rem',
+                      }}
+                    >
+                      <span aria-hidden="true">{item.icon}</span>
+                      {item.label}
+                    </span>
+                  ))}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                  <span>Call / WhatsApp for Demo:</span>
+                  <a
+                    href="tel:+916289171798"
+                    style={{ color: '#b45309', fontWeight: 700, textDecoration: 'none' }}
+                  >
+                    +91 62891 71798
+                  </a>
+                </div>
+              </div>
+
+              <div
+                className="restaurant-brochure-actions"
+                style={{
+                  flex: '0 1 280px',
+                  minWidth: '240px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.85rem',
+                  backgroundColor: '#f8fafc',
+                  border: '1px solid var(--border)',
+                  borderRadius: '16px',
+                  padding: '1.5rem',
+                  textAlign: 'center',
+                }}
+              >
+                <div
+                  style={{
+                    width: '60px',
+                    height: '60px',
+                    borderRadius: '16px',
+                    backgroundColor: '#fef3c7',
+                    color: '#d97706',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '1.85rem',
+                    margin: '0 auto 0.25rem',
+                  }}
+                >
+                  📕
+                </div>
+                <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '1rem' }}>
+                  SirfBill Restaurant Brochure
+                </div>
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
+                  PDF &middot; 10 Pages &middot; 25 MB
+                </div>
+
+                <a
+                  href={BROCHURE_URL}
+                  download={BROCHURE_FILENAME}
+                  className="btn"
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 1.25rem',
+                    borderRadius: '50px',
+                    backgroundColor: '#d97706',
+                    color: 'white',
+                    fontWeight: 700,
+                    fontSize: '0.95rem',
+                    boxShadow: '0 4px 12px rgba(217, 119, 6, 0.28)',
+                  }}
+                >
+                  Download PDF ↓
+                </a>
+                <a
+                  href={BROCHURE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline"
+                  style={{
+                    width: '100%',
+                    padding: '0.8rem 1.25rem',
+                    borderRadius: '50px',
+                    fontSize: '0.95rem',
+                  }}
+                >
+                  View Brochure ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowBrochurePreview((prev) => !prev)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#b45309',
+                    fontWeight: 600,
+                    fontSize: '0.85rem',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    padding: '0.25rem',
+                  }}
+                >
+                  {showBrochurePreview ? 'Hide Inline Preview ▲' : 'Preview Brochure Here ▼'}
+                </button>
+              </div>
+            </div>
+
+            {showBrochurePreview && (
+              <div style={{ marginTop: '2rem', borderTop: '1px solid var(--border)', paddingTop: '1.5rem' }}>
+                <iframe
+                  src={`${BROCHURE_URL}#view=FitH`}
+                  title="SirfBill Restaurant Module Brochure Preview"
+                  style={{
+                    width: '100%',
+                    height: '680px',
+                    border: '1px solid var(--border)',
+                    borderRadius: '12px',
+                    backgroundColor: '#f8fafc',
+                  }}
+                />
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '0.6rem', textAlign: 'center', marginBottom: 0 }}>
+                  On mobile devices, use <strong>View Brochure ↗</strong> or <strong>Download PDF ↓</strong> for the best reading experience.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section style={{ padding: '5rem 0', backgroundColor: '#0f172a', textAlign: 'center' }}>
         <div className="container">
@@ -311,6 +515,14 @@ const Restaurant = () => {
             <Link to="/demo" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.1rem', borderRadius: '50px' }}>
               Schedule a Free Demo
             </Link>
+            <a
+              href={BROCHURE_URL}
+              download={BROCHURE_FILENAME}
+              className="btn"
+              style={{ padding: '1rem 2.5rem', fontSize: '1.1rem', borderRadius: '50px', backgroundColor: '#d97706', color: 'white', fontWeight: 700 }}
+            >
+              Download Brochure ↓
+            </a>
             <Link to="/contact" className="btn" style={{ padding: '1rem 2.5rem', fontSize: '1.1rem', borderRadius: '50px', backgroundColor: 'transparent', border: '1px solid #475569', color: 'white' }}>
               Talk to Restaurant Specialist
             </Link>

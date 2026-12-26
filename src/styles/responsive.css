@@ -402,3 +402,26 @@
     padding: 0.9rem 1.5rem !important;
   }
 }
+
+/* Restaurant Brochure Responsive */
+@media (max-width: 900px) {
+  .restaurant-brochure-section {
+    padding: 3.5rem 0 !important;
+  }
+
+  .restaurant-brochure-card {
+    padding: 1.5rem !important;
+  }
+
+  .restaurant-brochure-header {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 1.5rem !important;
+  }
+
+  .restaurant-brochure-actions {
+    width: 100%;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+}
